@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mishrak's Lens | Event Photography</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="logo">MISHRAK'S LENS</div>
+    <nav>
+      <a href="#gallery">Portfolio</a>
+      <a href="#portal">Client Portal</a>
+      <a href="#contact">Book</a>
+      <button id="open-admin-btn" class="admin-trigger">Owner Admin</button>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h1>Capturing Moments That Outlast the Night</h1>
+    <p>Editorial event, wedding, and corporate photography.</p>
+    <a href="#contact" class="btn">Inquire About Your Date</a>
+  </section>
+
+  <section id="gallery" class="container">
+    <h2>Selected Work</h2>
+    <div class="filters" id="filter-buttons">
+      <button class="filter-btn active" data-category="All">All</button>
+      <button class="filter-btn" data-category="Weddings">Weddings</button>
+      <button class="filter-btn" data-category="Corporate">Corporate</button>
+      <button class="filter-btn" data-category="Celebrations">Celebrations</button>
+    </div>
+    <div id="gallery-grid" class="masonry-grid"></div>
+  </section>
+
+  <section id="portal" class="container portal-section">
+    <h2>Client Gallery Portal</h2>
+    <p>Enter your event PIN to view your private gallery. (Demo PIN: <strong>1234</strong>)</p>
+    <div class="portal-box">
+      <input type="password" id="portal-pin" placeholder="Enter PIN" maxlength="8" />
+      <button id="portal-btn" class="btn">Unlock</button>
+    </div>
+    <p id="portal-msg" class="portal-msg"></p>
+  </section>
+
+  <section id="contact" class="container contact-section">
+    <h2>Book an Event</h2>
+    <p>Send your event details below. Inquiries go straight to my inbox.</p>
+    <!-- Replace YOUR_FORMSPREE_ID with your free Formspree endpoint -->
+    <form action="https://formspree.io/f/YOUR_FORMSPREE_ID" method="POST" class="contact-form">
+      <input type="text" name="name" placeholder="Your Name" required />
+      <input type="email" name="email" placeholder="Your Email" required />
+      <input type="date" name="event_date" required />
+      <select name="event_type" required>
+        <option value="">Select Event Type</option>
+        <option value="Wedding">Wedding</option>
+        <option value="Corporate">Corporate Event</option>
+        <option value="Celebration">Private Celebration</option>
+      </select>
+      <textarea name="message" rows="4" placeholder="Tell me about your event..." required></textarea>
+      <button type="submit" class="btn">Send Inquiry</button>
+    </form>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 Mishrak's Lens. All rights reserved.</p>
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div id="lightbox" class="modal hidden">
+    <span id="lightbox-close" class="close-btn">&times;</span>
+    <img id="lightbox-img" src="" alt="" />
+    <p id="lightbox-caption"></p>
+  </div>
+
+  <!-- Owner Admin Modal -->
+  <div id="admin-modal" class="modal hidden">
+    <div class="admin-panel">
+      <span id="admin-close" class="close-btn">&times;</span>
+      <h3>Gallery Manager (Owner Only)</h3>
+      <p class="admin-note">
+        Changes save immediately in your browser preview. To publish to GitHub Pages, click <strong>Export images.json</strong> and replace the file in your repo.
+      </p>
+
+      <div id="admin-login-box">
+        <input type="password" id="admin-pin-input" placeholder="Admin PIN (default: 9999)" />
+        <button id="admin-login-btn" class="btn">Unlock Admin</button>
+      </div>
+
+      <div id="admin-controls" class="hidden">
+        <form id="add-image-form" class="admin-form">
+          <input type="text" id="img-title" placeholder="Image Title" required />
+          <select id="img-category" required>
+            <option value="Weddings">Weddings</option>
+            <option value="Corporate">Corporate</option>
+            <option value="Celebrations">Celebrations</option>
+          </select>
+          <input type="text" id="img-url" placeholder="Image URL or path (e.g., images/photo1.jpg)" required />
+          <button type="submit" class="btn">Add Image</button>
+        </form>
+
+        <div class="admin-actions">
+          <button id="export-json-btn" class="btn secondary">Export images.json</button>
+          <button id="reset-gallery-btn" class="btn danger">Reset to Repo Default</button>
+        </div>
+
+        <ul id="admin-image-list" class="admin-list"></ul>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
